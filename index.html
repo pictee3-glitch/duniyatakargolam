@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>দুনিয়া টাকার গোলাম | Duniya Takar Golam — Entertainment</title>
+<meta name="description" content="বাংলা নাটক, গান ও সিরিজ — নতুন পর্ব, সেরা দশ ও আমাদের টিম।">
+<meta name="keywords" content="বাংলা নাটক, bangla natok, bangla drama, নতুন নাটক">
+<link rel="canonical" href="https://duniyatakargolam.picteeai.online/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="দুনিয়া টাকার গোলাম | Duniya Takar Golam">
+<meta property="og:description" content="বাংলা নাটক, গান ও সিরিজ — প্রতি সপ্তাহে নতুন পর্ব।">
+<meta property="og:url" content="https://duniyatakargolam.picteeai.online/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ★ নাম বদলাতে শুধু নিচের SITE_CONFIG-এর name / nameEn বদলান।
+     পুরো সাইটে (হেডার, ফুটার, টাইটেল) নিজে নিজে বদলে যাবে।
+     ══════════════════════════════════════════════════════════════ -->
+<script>
+const SITE_CONFIG = {
+  name: "দুনিয়া টাকার গোলাম",
+  nameEn: "Duniya Takar Golam",
+  tagline: "গল্পে গল্পে বিনোদন",
+  whatsapp: "01788967883",
+  youtube: "#",          // ← আপনার YouTube চ্যানেলের লিংক বসান
+  facebook: "#"          // ← আপনার Facebook পেজের লিংক বসান
+};
+</script>
+
+<header class="topbar">
+  <div class="wrap nav-row">
+    <a class="logo" href="#home"><span class="logo-mark">▶</span>
+      <span><b data-brand>দুনিয়া টাকার গোলাম</b><small data-brand-en>Duniya Takar Golam</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু">☰</button>
+    <nav id="mainNav">
+      <a href="#home">HOME</a>
+      <a href="#drama">DRAMA</a>
+      <a href="#top10">TOP TEN</a>
+      <a href="#team">TEAM</a>
+      <a href="#contact">CONTACT US</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <p class="hero-kicker" data-tagline>গল্পে গল্পে বিনোদন</p>
+    <h1><span data-brand>দুনিয়া টাকার গোলাম</span></h1>
+    <p class="hero-sub">বাংলা নাটক, গান আর সিরিজ — প্রতি সপ্তাহে নতুন পর্ব, সবার আগে এখানেই।</p>
+    <div class="hero-btns">
+      <a class="btn btn-red" href="#drama">▶ নতুন নাটক দেখুন</a>
+      <a class="btn btn-ghost" href="#top10">সেরা দশ</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section id="drama" class="section">
+    <div class="sec-head"><h2>Latest Dramas <span>· সর্বশেষ নাটক</span></h2><a href="#drama">সব দেখুন →</a></div>
+    <div class="grid" id="dramaGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><h2>Watch Now <span>· এখনই দেখুন</span></h2></div>
+    <div class="video-box">
+      <!-- YouTube ভিডিও বসাতে: নিচের iframe-এর src-এ আপনার ভিডিওর embed লিংক দিন
+           উদাহরণ: https://www.youtube.com/embed/VIDEO_ID -->
+      <iframe src="about:blank" title="ভিডিও" allowfullscreen loading="lazy"></iframe>
+      <p class="video-note">এখানে আপনার YouTube ভিডিও বসবে — লিংক দিলেই চালু হয়ে যাবে।</p>
+    </div>
+  </section>
+
+  <section id="top10" class="section">
+    <div class="sec-head"><h2>Top Ten <span>· সেরা দশ</span></h2></div>
+    <ol class="top-list" id="topList"></ol>
+  </section>
+
+  <section id="team" class="section">
+    <div class="sec-head"><h2>Our Team <span>· আমাদের টিম</span></h2></div>
+    <div class="grid team-grid" id="teamGrid"></div>
+  </section>
+
+  <section id="contact" class="section contact">
+    <h2>Contact Us <span>· যোগাযোগ</span></h2>
+    <p>নাটক, বিজ্ঞাপন বা স্পন্সরশিপের জন্য যোগাযোগ করুন।</p>
+    <a class="btn btn-green" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp-এ মেসেজ করুন</a>
+    <p class="contact-num" id="waNum"></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© <span id="year"></span> <b data-brand>দুনিয়া টাকার গোলাম</b> · <span data-brand-en>Duniya Takar Golam</span></span>
+    <span><a href="#home">HOME</a> · <a href="#drama">DRAMA</a> · <a href="#contact">CONTACT</a></span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
