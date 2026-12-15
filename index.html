@@ -20,16 +20,22 @@
 <!-- ══════════════════════════════════════════════════════════════
      ★ নাম বদলাতে শুধু নিচের SITE_CONFIG-এর name / nameEn বদলান।
      পুরো সাইটে (হেডার, ফুটার, টাইটেল) নিজে নিজে বদলে যাবে।
-     ★★ Adsterra Direct Link পেলে নিচের adsterraLink-এর
-        খালি ""-এর ভিতরে লিংকটা বসান — Episode 60 পোস্টারে
-        ক্লিক করলেই ওই লিংকে যাবে। খালি থাকলে ক্লিকে কিছু হবে না।
+     ★★ Adsterra Direct Link adsterraLink-এ বসানো আছে।
+     ★★★ YouTube ভিডিওর লিংক (পর্ব ৬০) পেলে নিচের youtubeLink-এর
+        খালি ""-এর ভিতরে লিংকটা বসান, যেমন:
+        youtubeLink: "https://www.youtube.com/watch?v=XXXX"
+        তখন: পোস্টারে প্রথম ক্লিক → বিজ্ঞাপন নতুন ট্যাবে খুলবে +
+        "▶ ভিডিও দেখুন" বাটন আসবে → ওই বাটনে (বা আবার পোস্টারে)
+        ক্লিক করলে YouTube ভিডিওতে যাবে।
+        youtubeLink খালি থাকলে আগের মতোই শুধু বিজ্ঞাপন খুলবে।
      ══════════════════════════════════════════════════════════════ -->
 <script>
 window.SITE_CONFIG = {
   name: "দুনিয়া টাকার গোলাম",
   nameEn: "Duniya Takar Golam",
   tagline: "গল্পে গল্পে বিনোদন",
-  adsterraLink: "https://asiafilm.org/4/cc7797cba453b36723e03f4524b2cac7",      // ←★★ Adsterra Direct Link এখানে বসান, যেমন: "https://..."
+  adsterraLink: "https://asiafilm.org/4/cc7797cba453b36723e03f4524b2cac7",      // ←★★ Adsterra Direct Link
+  youtubeLink: "",       // ←★★★ পর্ব ৬০-এর YouTube ভিডিওর লিংক এখানে বসান, যেমন: "https://www.youtube.com/watch?v=XXXX"
   youtube: "#",          // ← আপনার YouTube চ্যানেলের লিংক বসান
   facebook: "#",         // ← Facebook পেজের লিংক বসান
   ga4: "",               // ← GA4 Measurement ID (G-XXXX) পেলে বসান
@@ -69,9 +75,10 @@ window.SITE_CONFIG = {
   <!-- ★ Episode 60 পোস্টার (বড়, মাঝখানে) — ক্লিক গন্তব্য SITE_CONFIG.adsterraLink -->
   <section class="section"><div id="heroEpisode">
     <a class="hero-ep hero-ad-link" id="heroAdLink" href="#" aria-label="দুনিয়া টাকার গোলাম পর্ব ৬০">
-      <img src="assets/ep60.jpg" alt="দুনিয়া টাকার গোলাম — Episode 60 পোস্টার" width="1280" height="720">
+      <span class="hero-poster"><img src="assets/ep60.jpg" alt="দুনিয়া টাকার গোলাম — Episode 60 পোস্টার" width="1280" height="720"><span class="hero-play" aria-hidden="true">▶</span></span>
       <div class="hero-ep-body"><span class="badge">সর্বশেষ পর্ব ৬০</span><h2>দুনিয়া টাকার গোলাম ৬০</h2><p>▶ এখনই দেখুন</p></div>
     </a>
+    <p style="text-align:center;margin-top:14px"><a class="btn btn-red" id="heroYtBtn" href="#" target="_blank" rel="noopener" hidden>▶ ভিডিও দেখুন</a></p>
   </div></section>
 
   <section id="drama" class="section">

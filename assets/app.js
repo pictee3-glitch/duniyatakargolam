@@ -66,23 +66,34 @@
       '<span class="poster-play">▶</span><b>' + d.title + '</b><small>' + (d.en || "") + '</small></div>';
   }
 
-  /* ★ Episode 60 hero poster: click goes to Adsterra Direct Link
-     (SITE_CONFIG.adsterraLink in index.html) — NOT YouTube.
-     While adsterraLink is empty, the click does nothing (no fake link). */
+  /* ★ Episode 60 hero poster flow (owner plan):
+     - youtubeLink empty (now): poster click -> Adsterra Smartlink only.
+     - youtubeLink set: 1st poster click -> ad opens new tab AND
+       "▶ ভিডিও দেখুন" button appears; button click (or 2nd poster
+       click) -> YouTube video. Both clicks counted in analytics. */
   var heroLink = document.getElementById("heroAdLink");
+  var heroYtBtn = document.getElementById("heroYtBtn");
   if (heroLink) {
     var adLink = (c.adsterraLink || "").trim();
-    if (adLink) {
-      heroLink.href = adLink;
-      heroLink.target = "_blank";
-      heroLink.rel = "noopener sponsored";
-    } else {
-      heroLink.removeAttribute("target");
-      heroLink.setAttribute("aria-disabled", "true");
+    var ytLink60 = (c.youtubeLink || "").trim();
+    if (ytLink60 && ytLink60.indexOf("youtube.com") > -1 && ytLink60.indexOf("utm_source=") === -1) {
+      ytLink60 += (ytLink60.indexOf("?") > -1 ? "&" : "?") +
+        "utm_source=duniyatakargolam.picteeai.online&utm_medium=website&utm_campaign=duniya-takar-golam&utm_content=ep-60";
     }
+    var adShown = false;
+    if (heroYtBtn && ytLink60) heroYtBtn.href = ytLink60;
+    if (heroYtBtn) heroYtBtn.addEventListener("click", function () { trackEvent("hero_youtube_click", 60); });
     heroLink.addEventListener("click", function (e) {
-      trackEvent("hero_ad_click", 60);
-      if (!adLink) e.preventDefault();
+      e.preventDefault();
+      if (ytLink60 && adShown) {           /* 2nd click -> YouTube */
+        trackEvent("hero_youtube_click", 60);
+        window.open(ytLink60, "_blank", "noopener");
+        return;
+      }
+      trackEvent("hero_ad_click", 60);     /* 1st click -> ad */
+      if (adLink) window.open(adLink, "_blank", "noopener");
+      adShown = true;
+      if (ytLink60 && heroYtBtn) heroYtBtn.hidden = false;
     });
   }
 
