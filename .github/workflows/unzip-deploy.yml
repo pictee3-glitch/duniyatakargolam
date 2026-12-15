@@ -1,4 +1,4 @@
-name: Deploy unzip
+name: Deploy unzip FINAL
 on:
   push:
     paths:
@@ -11,19 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract site zip at repo root
+      - name: Extract FINAL site zip at repo root
         run: |
           ls -la
+          test -f natok-site-deploy.zip
           unzip -l natok-site-deploy.zip
           unzip -o natok-site-deploy.zip -d .
           rm -f natok-site-deploy.zip
           rm -f .github/workflows/unzip-deploy.yml
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name .DS_Store -print -delete
+          rm -f .DS_Store
           ls -la
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git status --short
-          git commit -m "Deploy updated site files [skip ci]"
+          git commit -m "Deploy FINAL site files (normal 68px play button) [skip ci]"
           git push
