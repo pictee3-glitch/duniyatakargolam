@@ -66,11 +66,24 @@
       '<span class="poster-play">▶</span><b>' + d.title + '</b><small>' + (d.en || "") + '</small></div>';
   }
 
-  var hero = document.getElementById("heroEpisode");
-  if (hero && typeof HERO_EPISODE !== "undefined") {
-    hero.innerHTML = '<a class="hero-ep ep-link" data-ep="' + HERO_EPISODE.ep + '" href="' + ytLink(HERO_EPISODE) + '" target="_blank" rel="noopener">' +
-      '<img src="https://i.ytimg.com/vi/' + HERO_EPISODE.id + '/maxresdefault.jpg" onerror="this.src=\'' + HERO_EPISODE.poster + '\'" alt="' + HERO_EPISODE.title + '">' +
-      '<div class="hero-ep-body"><span class="badge">সর্বশেষ পর্ব</span><h2>' + HERO_EPISODE.title + '</h2><p>▶ YouTube-এ দেখুন</p></div></a>';
+  /* ★ Episode 60 hero poster: click goes to Adsterra Direct Link
+     (SITE_CONFIG.adsterraLink in index.html) — NOT YouTube.
+     While adsterraLink is empty, the click does nothing (no fake link). */
+  var heroLink = document.getElementById("heroAdLink");
+  if (heroLink) {
+    var adLink = (c.adsterraLink || "").trim();
+    if (adLink) {
+      heroLink.href = adLink;
+      heroLink.target = "_blank";
+      heroLink.rel = "noopener sponsored";
+    } else {
+      heroLink.removeAttribute("target");
+      heroLink.setAttribute("aria-disabled", "true");
+    }
+    heroLink.addEventListener("click", function (e) {
+      trackEvent("hero_ad_click", 60);
+      if (!adLink) e.preventDefault();
+    });
   }
 
   document.getElementById("dramaGrid").innerHTML = EPISODES.map(function (d) {
