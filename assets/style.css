@@ -75,3 +75,5 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   .top-list{grid-template-columns:1fr}
   .hero{padding:56px 0 48px}
 }
+
+.hero-ep{display:block;border-radius:16px;overflow:hidden;background:#1a1a1a;color:#fff;text-decoration:none}.hero-ep img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.hero-ep-body{padding:18px}.hero-ep-body h2{margin:8px 0;font-size:clamp(24px,5vw,42px)}

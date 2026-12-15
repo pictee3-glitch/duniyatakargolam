@@ -22,14 +22,16 @@
       '<span class="poster-play">▶</span><b>' + d.title + '</b><small>' + d.en + '</small></div>';
   }
 
-  document.getElementById("dramaGrid").innerHTML = DRAMAS.map(function (d) {
-    return '<a class="card" href="' + d.link + '">' + poster(d) +
-      '<div class="card-body"><h3>' + d.title + '</h3><p>' + d.en + '</p>' +
-      '<span class="badge">' + d.ep + '</span> <span class="views">' + d.views + '</span></div></a>';
+  var hero=document.getElementById("heroEpisode");
+  if(hero&&typeof HERO_EPISODE!=="undefined"){hero.innerHTML='<a class="hero-ep" href="'+HERO_EPISODE.link+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+HERO_EPISODE.id+'/maxresdefault.jpg" onerror="this.src=\''+HERO_EPISODE.poster+'\'" alt="'+HERO_EPISODE.title+'"><div class="hero-ep-body"><span class="badge">সর্বশেষ পর্ব</span><h2>'+HERO_EPISODE.title+'</h2><p>▶ YouTube-এ দেখুন</p></div></a>';}
+  document.getElementById("dramaGrid").innerHTML = EPISODES.map(function (d) {
+    return '<a class="card" href="' + d.link + '" target="_blank" rel="noopener">' + poster(d) +
+      '<div class="card-body"><h3>' + d.title + '</h3><p>Prank King Entertainment</p>' +
+      '<span class="badge">পর্ব ' + d.ep + '</span> <span class="views">▶ দেখুন</span></div></a>';
   }).join("");
 
-  document.getElementById("topList").innerHTML = DRAMAS.slice(0, 10).map(function (d, i) {
-    return '<li><span class="rank">' + (i + 1) + '</span><a href="' + d.link + '">' + d.title +
+  document.getElementById("topList").innerHTML = EPISODES.slice(-10).reverse().map(function (d, i) {
+    return '<li><span class="rank">' + (i + 1) + '</span><a href="' + d.link + '" target="_blank" rel="noopener">' + d.title +
       ' <small>' + d.en + ' · ' + d.ep + '</small></a></li>';
   }).join("");
 
